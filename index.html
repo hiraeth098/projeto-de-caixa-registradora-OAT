@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style/style.css">
+    <title>Caixa Registradora</title>
+</head>
+<body>
+    <header>
+        <h1>Caixa Registradora</h1>
+    </header>
+
+    <main>
+
+        <div>
+            <p>
+                Descrição do produto: <br> <input type="text" id="descricao-produto">
+            </p>
+        </div>
+        <div>
+            <p>
+                Valor do produto R$ <br> <input type="number" id="valor-produto">
+                <button id="btn-add-prod" onclick="adicionarProduto()">Adicionar Produto</button>
+            </p>
+        </div>
+
+        <div>
+            <table id="tabela-produtos" border="1">
+                <tr><td>Item</td><td>Valor</td></td></tr>
+            </table>
+        </div>
+
+        <div>
+            <p>
+                Valor total <br><input type="text" id="valor-total">
+            </p>
+        </div>
+
+
+
+    </main>
+    <script src="./script/script.js"></script>
+</body>
+</html>
