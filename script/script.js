@@ -5,19 +5,25 @@ variável para
 
 */
 
-
+let totalCompra = Number(document.getElementById("valor-total").value)
 
 function adicionarProduto(){
 
     let nomeProduto = document.getElementById("descricao-produto").value
 
-    if (nomeProduto.trim() === null || nomeProduto.trim() === '') {
+    if (nomeProduto.trim() === null || nomeProduto.trim() === '') { /* trim() para remover os espaços em branco no começo e fim */
         window.alert("Digite um nome de produto");
         return;
     }
 
     let valorProduto = Number(document.getElementById("valor-produto").value)
-    let totalCompra = Number(document.getElementById("valor-total").value)
+    if (valorProduto <= 0) {
+        window.alert("Digite um valor válido")
+        return;
+    }
+
+
+    
     let tabela = document.getElementById("tabela-produtos")
     
 
@@ -38,4 +44,19 @@ function adicionarProduto(){
     document.getElementById("valor-produto").value = ''
     document.getElementById("descricao-produto").value = ''
     document.getElementById("valor-total").value = totalCompra
+}
+
+function calcularTroco() {
+    let quantiaDinheiro = Number(document.getElementById("dinheiro").value)
+
+    if (quantiaDinheiro <= 0) {
+        window.alert("Você precisar digitar uma quantia válida")
+        return;
+    }
+
+    troco = quantiaDinheiro - totalCompra
+
+
+    document.getElementById("dinheiro").value = ''
+    document.getElementById("troco").value = troco
 }
